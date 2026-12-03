@@ -11,7 +11,7 @@
 | Node.js | `^22.12.0 || ^24.0.0 || >=26` | 推荐 24.22.1（实测） |
 | TypeScript | 5.9.3 | `strict: true`，`noEmit` 检查 |
 | Vitest | 5.1.1 | 单元测试 |
-| `@opencode/plugin` | 2.4.3 | 类型与构建依赖，精确锁定 |
+| `@opencode/plugin` | 2.4.4 | 类型与构建依赖，精确锁定 |
 
 安装：
 
@@ -101,6 +101,8 @@ docs/                      运维与开发文档
 $env:OPENCODE_BIN = 'C:/path/to/opencode.exe'
 npm run test:host
 ```
+
+执行后清理本次设置的 `OPENCODE_BIN`、`OPENCODE_TEST_PACKAGE`、`OPENCODE_TEST_ROOT`，避免下一次误用安装路径；完整 `try/finally` 示例见 [验证范围](VALIDATION.md)。
 
 `.host/`、`dist/`、`node_modules/`、`*.tgz` 均被 `.gitignore` 忽略。
 
@@ -200,4 +202,4 @@ git status --short
 - 没有提交 `node_modules/`、`dist/`、`.host/`、`.tgz`、日志或密钥；
 - 文档中的版本、命令、测试数量与代码一致；
 - 新增行为有测试覆盖；
-- 未把历史 2.3.2/2.4.1 证据写成 2.4.3 结论。
+- 未把历史版本的证据写成当前 2.4.4 结论。
