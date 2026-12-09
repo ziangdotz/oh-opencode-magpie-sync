@@ -8,7 +8,7 @@
 
 | 角色 | 顺序 |
 | --- | --- |
-| 首次部署 | [README](../README.md) → [配置](CONFIGURATION.md) → [部署与验收](DEPLOYMENT.md) → [故障排查](TROUBLESHOOTING.md) |
+| 首次部署 | [README](../README.md) → [术语表](GLOSSARY.md) → [配置](CONFIGURATION.md) → [部署与验收](DEPLOYMENT.md) → [故障排查](TROUBLESHOOTING.md) |
 | 日常运维 | [运行规范](OPERATIONS.md) → [故障排查](TROUBLESHOOTING.md) → [验证范围](VALIDATION.md) |
 | 二次开发 | [架构](ARCHITECTURE.md) → [开发指南](DEVELOPMENT.md) → [兼容性策略](COMPATIBILITY.md) → [贡献规范](../CONTRIBUTING.md) |
 | 升级宿主 | [兼容性策略](COMPATIBILITY.md) → [验证范围](VALIDATION.md) → [开发指南](DEVELOPMENT.md) |
@@ -19,6 +19,7 @@
 
 | 文档 | 内容 | 主要读者 |
 | --- | --- | --- |
+| [GLOSSARY.md](GLOSSARY.md) | 统一术语：组件、标识、运行时机制、网络与安全、验证分级 | 全体 |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | 包边界、组件职责、数据流、刷新状态机、鉴权链路、设计取舍与已知限制 | 开发、架构、安全 |
 | [COMPATIBILITY.md](COMPATIBILITY.md) | 宿主与 SDK 版本策略、使用的 API 面、升级与回滚流程 | 开发、运维 |
 | [CONFIGURATION.md](CONFIGURATION.md) | 全部选项、凭据来源与优先级、URL 规则、模型映射、目录策略 | 部署、运维 |
@@ -35,7 +36,8 @@
 
 ## 文档约定
 
-- **版本事实以代码与锁文件为准。** 当前插件版本严格固定为 **v0.1.0**；任何版本变更均需维护者明确授权。文档中的宿主、SDK、Node.js 与测试数量均对应仓库当前状态。
+- **版本事实以代码与锁文件为准。** 当前插件版本严格固定为 **v0.1.0**；任何版本变更均需维护者明确授权。文档中的宿主、SDK、Node.js 与测试数量均对应仓库当前状态，并由 `npm run check:docs` 强制校验：宿主升级后若漏改任何一份声明基线的文档，门禁会失败并列出文件名。
+- **术语统一。** 组件、标识与机制用词以 [术语表](GLOSSARY.md) 为准；新增术语应先入表再使用。
 - **证据分级。** “自动测试”“宿主模拟”“真实联调”“未验证”四种状态不会互相替代；[验证范围](VALIDATION.md) 是唯一权威汇总。
 - **无生成验收。** 默认验收路径不发送模型生成请求；涉及真实调用的工具均在文档中显式标注。
 - **安全默认值。** 文档不包含真实 Gateway Key、用户配置、数据库或完整响应体；示例一律使用占位符。
@@ -50,4 +52,4 @@
 3. [验证范围](VALIDATION.md) 中的证据与未测项；
 4. [CHANGELOG](../CHANGELOG.md)。
 
-仅修改文档时，应核对命令、示例、相对链接与版本号，无需重复发送生成请求。
+仅修改文档时，执行 `npm run check:docs` 即可覆盖链接、命令引用、版本号与宿主基线四类漂移，无需重复发送生成请求；文字与实现是否相符仍须人工核对。

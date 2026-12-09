@@ -121,12 +121,16 @@ opencode --standalone
 
 ### 4.3 推理路径
 
-推理由 `@opencode/ai/providers/openai-compatible` 驱动，请求路径为 `<baseURL>/chat/completions`。鉴权钩子校验：
+推理由 `@opencode/ai/providers/openai-compatible` 驱动：驱动把协议路径 `/chat/completions` 直接拼在去掉尾部斜杠的 `baseURL` 之后，因此请求路径为 `<baseURL>/chat/completions`。鉴权钩子校验：
 
 - 目标 origin 必须与 `baseURL` 的 origin 完全一致；
 - 目标 pathname 必须以 `baseURL + "/"` 为前缀。
 
 因此自定义反向代理必须同时转发 `/models` 与 `/chat/completions`，且保持同一路径前缀。
+
+> **路径级约束的强度取决于配置。** 若 `baseURL` 带显式路径前缀（如 `/v1`、`/proxy/v1`），上述前缀检查会把推理限制在该目录之下，`/admin/...` 等其他同源路径会被拒绝。若 `baseURL` 只有 origin（如 `http://127.0.0.1:8080`），前缀即为 `/`，检查退化为**仅校验 origin**，同源任意路径都能通过。
+>
+> 需要在网络层获得路径级约束时，请给 `baseURL` 配置显式前缀，并由网关只暴露该前缀。这属于纵深防御建议，不改变插件不提供通用 SSRF 防护的事实（见 [安全说明](../SECURITY.md)）。
 
 ## 5. 模型映射
 

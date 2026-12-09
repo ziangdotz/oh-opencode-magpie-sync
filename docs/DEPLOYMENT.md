@@ -7,8 +7,8 @@
 | 项目 | 基线 |
 | --- | --- |
 | 插件 | `opencode-magpie-sync` v0.1.0（private） |
-| 宿主 | OpenCode 2.4.4 |
-| SDK | `@opencode/plugin` 2.4.4（精确锁定） |
+| 宿主 | OpenCode 2.4.6 |
+| SDK | `@opencode/plugin` 2.4.6（精确锁定） |
 | Node.js | 构建/测试 24.22.1；引擎范围见 `package.json` |
 | 形态 | 仅服务端插件；无 TUI 入口 |
 | 许可证 | MIT |
@@ -27,7 +27,7 @@
 
 | 项目 | 要求 | 验证方式 |
 | --- | --- | --- |
-| 宿主版本 | 2.4.4 | `opencode --version` |
+| 宿主版本 | 2.4.6 | `opencode --version` |
 | 网络 | 服务进程可访问网关 host:port | 在服务账号下测试 TCP/HTTP |
 | 凭据 | 可读取目录并使用目标模型的 Gateway Key | 由网关管理员确认 |
 | 包目录 | 持久绝对路径，不指向临时解压目录 | 检查 `package.json` 与 `dist/index.js` |
@@ -51,7 +51,8 @@ npm pack --dry-run
 
 1. `npm run check`：TypeScript 严格检查；
 2. `npm test`：Vitest 单元测试；
-3. `npm run check:package`：构建并验证 Node 可加载包入口。
+3. `npm run check:package`：构建并验证 Node 可加载包入口；
+4. `npm run check:docs`：文档链接、命令引用、版本与宿主基线一致性。
 
 `npm pack --dry-run` 用于核对发布清单（`dist`、`src`、`docs`、示例、README、许可证等）。需要归档制品时：
 
@@ -113,6 +114,7 @@ opencode service status
 | --- | --- | --- |
 | 类型与单元 | `npm run check`、`npm test` | 全部通过；HTTP 测试仅访问 localhost |
 | 包入口 | `npm run check:package` | 输出 `Built package export loaded` |
+| 文档一致性 | `npm run check:docs` | 链接、命令、版本与宿主基线一致 |
 | 宿主集成 | `npm run test:host` | 真实宿主加载本地包、显示嵌套 ID、报告零推理请求 |
 | 实际目录 | `opencode models` | 出现 `magpie/*` 条目 |
 | 名称与 ID | 抽查若干模型 | 显示名符合 `magpie_label`，wire ID 未被改写 |
@@ -125,6 +127,7 @@ opencode service status
 npm run check
 npm test
 npm run check:package
+npm run check:docs
 npm run test:host
 opencode models
 ```

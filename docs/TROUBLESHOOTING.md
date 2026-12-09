@@ -34,6 +34,7 @@ opencode debug paths
 | 启动即失败，提示 HTTP(S) | `baseURL` 协议错误 | 仅使用 `http`/`https` |
 | 启动即失败，提示 credentials/query/fragment | URL 含账号密码、`?` 或 `#` | 移除这些部分，凭据走 `gatewayKey`/环境变量 |
 | `Magpie provider collision` | 其他插件或手工配置已注册 `magpie` | 只保留一个注册来源，移除重复条目 |
+| 升级宿主后插件不再注册或目录消失 | 宿主/SDK 基线不匹配，或宿主的插件加载契约变化 | 执行 `npm run verify` 与 `npm run test:host`；按 [兼容性策略](COMPATIBILITY.md) 重新适配，不要只改版本号 |
 | 配置里有两个本插件条目 | 误以为能提高刷新频率 | 删除重复条目；多个网关当前不支持 |
 
 ### 2.2 目录为空或不完整

@@ -46,7 +46,7 @@ src/
 
 ### 关于 SDK 依赖
 
-`@opencode/plugin` 在 `dependencies` 中精确锁定为 **2.4.4**，用于类型检查与构建。宿主加载插件时通过其运行时模块机制提供自身 SDK 副本，因此：
+`@opencode/plugin` 在 `dependencies` 中精确锁定为 **2.4.6**，用于类型检查与构建。宿主加载插件时通过其运行时模块机制提供自身 SDK 副本，因此：
 
 - 本地 `node_modules` 的 SDK 版本必须与目标宿主匹配；
 - 不能假定“类型通过”等于“宿主运行时兼容”；
@@ -127,6 +127,7 @@ sequenceDiagram
 - 钩子通过 `{ providerID: "magpie" }` 作用域注册，仅处理本 provider。
 - 钩子内部仍再次检查 `event.model.providerID`，作为纵深防御。
 - 目标 URL 的 origin 必须等于 `baseURL` 的 origin，且 pathname 必须以 `baseURL + "/"` 开头；否则抛出 `Magpie request outside configured gateway`。
+- 路径前缀的约束强度由配置决定：带显式前缀（`/v1`）时推理被限制在该子树内；`baseURL` 仅含 origin 时前缀为 `/`，等价于只校验 origin。这是已知的语义边界，见 [配置参考](CONFIGURATION.md) 第 4.3 节。
 - 缺少密钥时抛出 `Magpie gateway key unavailable`，不发起匿名请求。
 - 凭据只存在于插件闭包或 `process.env`，不写入 `Provider.Info`、`Model.Info` 或日志。
 

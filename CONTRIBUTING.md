@@ -19,10 +19,11 @@ npm ci
 npm run check
 npm test
 npm run check:package
+npm run check:docs
 npm run test:host
 ```
 
-涉及 SDK、鉴权、provider 注册或刷新逻辑时，`npm run test:host` 为必需项。仅修改文档时，可只核对命令、示例、相对链接与版本号。
+涉及 SDK、鉴权、provider 注册或刷新逻辑时，`npm run test:host` 为必需项。仅修改文档时，至少执行 `npm run check:docs`，它会校验相对链接、命令引用、版本号与宿主基线。
 
 仅在用户明确授权模型调用测试后执行（包括模拟生成）：
 
@@ -40,7 +41,7 @@ node tools/verify-live.mjs    # 真实网关 + 一次真实生成
 | 可观察行为 | 测试、配置文档、CHANGELOG |
 | 新增/修改选项 | `readOptions`、边界测试、配置文档、示例 |
 | 目录字段映射 | `catalog.ts`、`toModel`、签名、解析测试、验证范围 |
-| 宿主/SDK 升级 | 锁文件、兼容性策略、验证范围、CHANGELOG |
+| 宿主/SDK 升级 | 锁文件、兼容性策略、验证范围、CHANGELOG、以及 `check:docs` 会点名的全部基线声明 |
 | 发布/版本 | `package.json`、锁文件、README、CHANGELOG、发布说明；版本变更仅限维护者明确授权 |
 
 ## 4. 代码约束

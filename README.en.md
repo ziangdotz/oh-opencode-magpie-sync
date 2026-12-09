@@ -1,6 +1,6 @@
 # opencode-magpie-sync
 
-**OpenCode 2.4.4** · plugin **v0.1.0** · MIT · server-side plugin only
+**OpenCode 2.4.6** · plugin **v0.1.0** · MIT · server-side plugin only
 
 Synchronises a remote Magpie gateway's `/v1/models` catalog into OpenCode as a native model provider. Once installed, Magpie models appear directly in the `/models` picker, so every workstation no longer needs a hand-maintained list of model IDs.
 
@@ -29,7 +29,7 @@ Typical deployment: OpenCode on Windows reaches Magpie on Linux over a private n
 
 | Item | Requirement |
 | --- | --- |
-| OpenCode | **2.4.4** (this revision is adapted to that host; re-validate after upgrading) |
+| OpenCode | **2.4.6** (this revision is adapted to that host; re-validate after upgrading) |
 | Node.js | `^22.12.0`, `^24.0.0` or `>=26` for build/test; validated on 24.22.1 |
 | Network | The OpenCode server process can reach the gateway host and port |
 | Credentials | A Magpie Gateway Key allowed to read the catalog and use the intended models |
@@ -137,14 +137,16 @@ See [SECURITY.md](SECURITY.md) for reporting and the threat model, and [dependen
 
 ## Validation status
 
-This revision targets **OpenCode 2.4.4 / SDK 2.4.4** and has passed:
+This revision targets **OpenCode 2.4.6 / SDK 2.4.6** and has passed:
 
 - strict TypeScript checking;
 - **18/18** unit tests;
 - package build and entry loading;
-- a host check against a local mock catalog using real OpenCode 2.4.4, reporting **zero inference requests**.
+- the documentation consistency gate (links, commands, versions and host baseline);
+- a host check against a local mock catalog using real OpenCode 2.4.6, reporting **zero inference requests**;
+- the same host check against an independently installed tarball.
 
-This adaptation did **not** run model generation, a live Magpie session or a disconnect/reconnect drill. The historical 2.3.2 live record (real Linux gateway, 96 models, one text generation) is retained for traceability only and is not evidence for 2.4.4 inference. See [validation scope](docs/VALIDATION.md).
+This adaptation did **not** run model generation, a live Magpie session or a disconnect/reconnect drill. The historical 2.3.2 live record (real Linux gateway, 96 models, one text generation) is retained for traceability only and is not evidence for the current revision's inference. See [validation scope](docs/VALIDATION.md).
 
 ## Development
 
@@ -152,7 +154,8 @@ This adaptation did **not** run model generation, a live Magpie session or a dis
 npm run check          # strict TypeScript check
 npm test               # Vitest unit tests
 npm run check:package  # build + load package entry
-npm run verify         # all three, in order
+npm run check:docs     # documentation links, commands, versions and host baseline
+npm run verify         # all four, in order
 npm run test:host      # real host + localhost mock catalog (no inference)
 ```
 
@@ -163,6 +166,7 @@ The host smoke test needs an `opencode` executable, or `OPENCODE_BIN` pointing t
 | Document | Audience |
 | --- | --- |
 | [Documentation index](docs/README.md) | Reading order and purpose of every document |
+| [Glossary](docs/GLOSSARY.md) | Shared vocabulary for components, identifiers, mechanisms and evidence levels |
 | [Architecture](docs/ARCHITECTURE.md) | Component boundaries, data flow, state machine and trade-offs |
 | [Compatibility policy](docs/COMPATIBILITY.md) | Host/SDK version policy and upgrade procedure |
 | [Configuration](docs/CONFIGURATION.md) | Options, credentials, URL and catalog policy |

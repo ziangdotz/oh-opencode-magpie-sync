@@ -11,7 +11,7 @@
 | Node.js | `^22.12.0 || ^24.0.0 || >=26` | 推荐 24.22.1（实测） |
 | TypeScript | 5.9.3 | `strict: true`，`noEmit` 检查 |
 | Vitest | 5.1.1 | 单元测试 |
-| `@opencode/plugin` | 2.4.4 | 类型与构建依赖，精确锁定 |
+| `@opencode/plugin` | 2.4.6 | 类型与构建依赖，精确锁定 |
 
 安装：
 
@@ -27,7 +27,8 @@ npm ci
 | `npm test` | Vitest 单元测试 | 仅 localhost HTTP 测试 |
 | `npm run build` | 编译到 `dist/` | 否 |
 | `npm run check:package` | 构建 + Node 加载包入口 | 否 |
-| `npm run verify` | check → test → check:package | 仅 localhost |
+| `npm run check:docs` | 文档链接、命令引用、版本与宿主基线一致性 | 否 |
+| `npm run verify` | check → test → check:package → check:docs | 仅 localhost |
 | `npm run test:host` | 真实宿主 + localhost 模拟目录 | 否（零推理） |
 | `npm run test:host:inference` | 增加模拟 SSE 推理 | 模拟推理，非真实模型 |
 | `node tools/verify-live.mjs` | 真实 Magpie 联调 + 一次生成 | **是**，会产生上游用量 |
@@ -50,6 +51,7 @@ tests/
   plugin.test.ts           注册、鉴权、轮询、保留、清理、选项
 tools/
   check-package.mjs        包入口加载检查
+  check-docs.mjs           文档一致性门禁
   host-smoke.mjs           真实宿主 + 模拟目录
   verify-live.mjs          可选真实联调
 docs/                      运维与开发文档
@@ -76,6 +78,7 @@ docs/                      运维与开发文档
 | --- | --- | --- | --- |
 | 单元 | `npm test` | 解析、边界、轮询状态机、鉴权钩子、清理逻辑 | 宿主真实加载、TUI 传播 |
 | 包入口 | `npm run check:package` | 编译产物可被 Node 加载 | 宿主 SDK 运行时兼容 |
+| 文档一致性 | `npm run check:docs` | 链接可解析、命令存在、版本与宿主基线一致 | 文档内容是否正确描述行为 |
 | 宿主冒烟 | `npm run test:host` | 真实宿主可加载本地包、发现鉴权、嵌套 ID | 真实模型生成 |
 | 模拟推理 | `npm run test:host:inference` | 宿主可完成模拟 SSE 推理、wire model 未改写 | 真实网关能力 |
 | 真实联调 | `tools/verify-live.mjs` | 特定网关、特定模型的一次真实调用 | 全模型、全协议、长期稳定性 |
@@ -109,6 +112,23 @@ npm run test:host
 ### 5.2 本地 HTTP 测试
 
 单元测试会监听 `127.0.0.1` 随机端口。受限沙箱或安全软件可能阻止本地监听；网络错误不能被当作功能通过，也不能跳过测试后声称通过。
+
+### 5.3 文档门禁
+
+`tools/check-docs.mjs` 把“文档说的”与“仓库实际的”对齐，覆盖四类漂移：
+
+1. **相对链接**：所有 Markdown 相对链接必须指向存在的文件；断链直接失败。
+2. **命令引用**：文档中出现的 `npm run <script>` 必须在 `package.json` 存在，`node tools/<file>.mjs` 必须存在。共享规范 `docs/ENGINEERING.md` 中属于另一仓库的命令列在工具的白名单内。
+3. **版本唯一事实源**：`package.json`、`package-lock.json` 根包，以及 README 双语、`docs/RELEASING.md`、`AGENTS.md`、`CONTRIBUTING.md` 中的 v0.1.0 声明必须一致。
+4. **宿主基线**：README、兼容性、部署、运行、开发、架构、安全、验证等文档中的宿主/SDK 基线声明，必须等于 `dependencies["@opencode/plugin"]`。
+
+第 4 条按“文档必须包含该声明”实现，而不是“如果出现就检查”。因此重排表格会让门禁失败，而不是静默失效——这是刻意设计。新增一份需要声明基线的文档时，在 `BASELINES` 中加一条正则并在文中固定该句式；升级宿主时只改 `package.json`，门禁会列出所有仍在旧版本的文档。
+
+```powershell
+npm run check:docs
+```
+
+门禁只校验形式一致性，不校验描述是否与实现相符。行为变更后仍须人工核对文字内容。
 
 ## 6. 调试
 
@@ -202,4 +222,4 @@ git status --short
 - 没有提交 `node_modules/`、`dist/`、`.host/`、`.tgz`、日志或密钥；
 - 文档中的版本、命令、测试数量与代码一致；
 - 新增行为有测试覆盖；
-- 未把历史版本的证据写成当前 2.4.4 结论。
+- 未把历史版本的证据写成当前版本的结论。

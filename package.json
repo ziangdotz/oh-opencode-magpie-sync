@@ -26,15 +26,16 @@
   "scripts": {
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "verify": "npm run check && npm test && npm run check:package",
+    "verify": "npm run check && npm test && npm run check:package && npm run check:docs",
     "build": "tsc -p tsconfig.build.json",
     "check:package": "npm run build && node tools/check-package.mjs",
+    "check:docs": "node tools/check-docs.mjs",
     "test:host": "npm run build && node tools/host-smoke.mjs",
     "test:host:inference": "npm run build && node tools/host-smoke.mjs --inference",
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@opencode/plugin": "2.4.4"
+    "@opencode/plugin": "2.4.6"
   },
   "devDependencies": {
     "@types/node": "24.10.1",

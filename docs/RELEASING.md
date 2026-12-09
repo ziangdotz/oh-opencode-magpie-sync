@@ -28,6 +28,7 @@ npm ci
 npm run check
 npm test
 npm run check:package
+npm run check:docs
 npm run test:host
 npm audit --json
 npm pack --dry-run
@@ -39,6 +40,7 @@ npm pack --dry-run
 | 类型 | 无错误，未放宽 `strict` |
 | 单元测试 | 全部通过（当前 18/18） |
 | 包入口 | `Built package export loaded` |
+| 文档一致性 | 链接、命令、版本与宿主基线一致，无残留旧基线 |
 | 宿主冒烟 | 真实目标宿主加载、嵌套 ID、零推理请求 |
 | 审计 | 记录 high/critical 数量与可达性；不得隐瞒 |
 | 打包 | 清单只包含预期文件 |

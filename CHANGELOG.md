@@ -2,6 +2,26 @@
 
 本文件遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 的结构。版本号由维护者明确决定；当前严格保持 **v0.1.0**，本次适配不改变版本号。当前包为私有包，未发布 npm，未创建版本标签。
 
+## 未发布适配（v0.1.0） · 2026-12-08
+
+- 宿主与精确 SDK 基线对齐本地 OpenCode 2.4.6；传递 SDK 全部 2.4.6，Effect 保持 4.1.0；插件仍为 v0.1.0，无配置迁移。
+- 逐文件比对 2.4.5 → 2.4.6 的 SDK 产物：差异为 artifact 提供方 API 重构（publish 语义、`destination`/`audiences`/`receipt`）、新增 `message` 模块（`Message` 改由 `providerMetadata` 承载，`native` 为别名）、授权与凭据刷新回调改用 `Effect.tryPromise`。`provider.d.ts` 与 `model.d.ts` 逐字节一致，`SessionDomain` 成员未变，因此 `src/` 无需改动。审计方法与结论见 [兼容性策略](docs/COMPATIBILITY.md) 第 3.2 节。
+- 文档门禁在升级瞬间即列出全部 21 处需更新的基线声明，避免了 README 已改、`SECURITY.md` 滞留旧版本的情况。
+- 文档修订（非版本相关）：
+  - [配置参考](docs/CONFIGURATION.md) 第 4.3 节、[安全说明](SECURITY.md) 第 3 节、[架构](docs/ARCHITECTURE.md) 第 4 节补充**路径前缀校验的实际强度**：`baseURL` 带显式前缀时推理被限制在该子树内；仅含 origin 时检查等价于只校验 origin。此前表述易被安全评审理解得过于乐观。
+  - [兼容性策略](docs/COMPATIBILITY.md) 新增第 4.0 节“一页式升级检查单”，把十步升级动作、通过条件与需留存的记录合并成表。
+  - [安全说明](SECURITY.md) 新增第 5.1 节“残留风险摘要”，把供应链、设计取舍与交付完整性三类未消除项集中列出，供评审直接引用。
+- 验证仅使用隔离 localhost 目录与测试密钥，不进行模型调用、真实发现或真实凭据测试。详见 [验证范围](docs/VALIDATION.md)。
+
+## 未发布适配（v0.1.0） · 2026-12-06
+
+- 宿主与精确 SDK 基线对齐本地 OpenCode 2.4.5；传递 SDK 全部 2.4.5，Effect 保持 4.1.0；插件仍为 v0.1.0，无配置迁移。
+- 逐文件比对 2.4.4 → 2.4.5 的 SDK 声明与运行时：差异集中在 `session.form`、TUI 内联数学渲染器与工具 `execute` 包装，未触及 `Provider`、`Model`、`provider.transform`、`provider.reload`、`session.hook("http.request")`，因此 `src/` 无需改动。方法与结论见 [兼容性策略](docs/COMPATIBILITY.md) 第 3.3 节。
+- 新增文档一致性门禁 `npm run check:docs`（`tools/check-docs.mjs`），校验相对链接、`npm run`/`node tools` 引用、插件版本唯一事实源与各处宿主/SDK 基线声明；已接入 `npm run verify` 与 CI。
+- 修复 `SECURITY.md` 中滞留的 SDK 2.4.1 与旧审计数量（24 moderate → 13 moderate、1 high、3 critical），并同步支持范围。
+- 新增 [术语表](docs/GLOSSARY.md)，统一组件、标识、机制与证据分级用词；README 增加“适用与不适用”判断表。
+- 验证仅使用隔离 localhost 目录与测试密钥，不进行模型调用、真实发现或真实凭据测试。详见 [验证范围](docs/VALIDATION.md)。
+
 ## 未发布适配（v0.1.0） · 2026-12-03
 
 - 宿主与精确 SDK 基线对齐本地 OpenCode 2.4.4；插件仍为 v0.1.0，无配置迁移。

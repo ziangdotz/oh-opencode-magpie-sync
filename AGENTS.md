@@ -17,4 +17,5 @@
 - 稳定标识：插件 `magpie.sync`，Provider `magpie`，模型 wire ID 保留 Magpie 原始值；入口 `dist/index.js`。
 - core 无宿主依赖；目录内存快照保持单飞、排序签名、reload 失败回滚、连续两次有效空响应才清空，失败不推进空目录计数。
 - 默认验证：`npm run verify`；无模型宿主使用 `npm run test:host`。
+- 文档中的宿主、SDK、插件版本与相对链接由 `npm run check:docs` 强制；升级宿主必须同步全部基线声明，否则该步直接失败。
 - `npm run test:host:inference` 和 `node tools/verify-live.mjs` 涉及生成，当前未经授权不得执行。
